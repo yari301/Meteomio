@@ -1,0 +1,15 @@
+{
+  "ai_place": "desio",
+  "places": [
+    {
+      "id": "desio",
+      "label": "Desio (MB)",
+      "lat": 45.62,
+      "lon": 9.21,
+      "elevation_m": 200,
+      "metar": ["LIML", "LIMC", "LIME"],
+      "arpa_query": null,
+      "arpa_sensor_ids": null
+    }
+  ]
+}

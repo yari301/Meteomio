@@ -1,0 +1,76 @@
+{
+  "_nota": "I nomi dei modelli e dei layer sono CANDIDATI: il workflow 'Verifica fonti' li prova dal vivo e scrive il report. Una fonte con nome errato non blocca le altre: compare come 'non disponibile' in Stato sistema.",
+  "openmeteo_models": [
+    {
+      "id": "icon_d2",
+      "label": "ICON-D2",
+      "minutely": true
+    },
+    {
+      "id": "icon_eu",
+      "label": "ICON-EU"
+    },
+    {
+      "id": "ecmwf_ifs025",
+      "label": "ECMWF IFS"
+    },
+    {
+      "id": "gfs_global",
+      "label": "GFS"
+    },
+    {
+      "id": "meteofrance_arome_france_hd",
+      "label": "AROME France HD",
+      "minutely": true
+    },
+    {
+      "id": "meteofrance_arpege_europe",
+      "label": "ARPEGE Europe"
+    },
+    {
+      "id": "meteoswiss_icon_ch2",
+      "label": "MeteoSwiss ICON-CH2"
+    }
+  ],
+  "metno": true,
+  "metar": {
+    "hours": 6,
+    "max_age_min": 120
+  },
+  "rainviewer": true,
+  "eumetsat": {
+    "layers": [
+      {
+        "name": "mtg_fd:rgb_geocolour",
+        "label": "Meteosat MTG GeoColour"
+      },
+      {
+        "name": "msg_fes:rgb_naturalenhncd",
+        "label": "Meteosat MSG colori naturali"
+      },
+      {
+        "name": "msg_fes:ir108",
+        "label": "Meteosat MSG infrarosso"
+      }
+    ],
+    "frames": 6
+  },
+  "ai": {
+    "enabled": true,
+    "min_interval_min": 60
+  },
+  "stale_after_min": 90,
+  "dpc": {
+    "layers": [
+      {
+        "name": "radar:vmi",
+        "label": "Radar DPC (VMI)"
+      },
+      {
+        "name": "radar:sri",
+        "label": "Radar DPC (SRI, pioggia al suolo)"
+      }
+    ],
+    "frames": 24
+  }
+}
