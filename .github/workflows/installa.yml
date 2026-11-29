@@ -1,0 +1,25 @@
+name: Installa
+# Da incollare in .github/workflows/installa.yml (vedi docs/INSTALLAZIONE_IPHONE.md).
+# Scompatta meteomio.zip (caricato nella radice del repo) e committa i file.
+# I workflow veri finiscono nella radice come collect.yml, probe.yml, tests.yml: il token
+# automatico di GitHub NON può creare file in .github/workflows, li sposti tu (2 tocchi ciascuno).
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  installa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scompatta meteomio.zip
+        run: |
+          set -euo pipefail
+          test -f meteomio.zip || { echo "meteomio.zip non trovato nella radice del repo"; exit 1; }
+          unzip -q -o meteomio.zip -x ".github/*"
+          for f in collect probe tests; do unzip -q -o -j meteomio.zip ".github/workflows/$f.yml" -d .; done
+          rm meteomio.zip
+          git config user.name "meteomio-bot"
+          git config user.email "meteomio-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Installa MeteoMio"
+          git push origin HEAD
